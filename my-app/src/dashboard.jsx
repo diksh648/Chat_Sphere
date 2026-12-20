@@ -46,15 +46,15 @@ function Dashboard() {
             <div className="quick">
                 <h3>Quick Actions</h3>
 
-                <div className="action">♙ &nbsp; Find Friends</div>
-                <div className="action">♧ &nbsp; Friend Requests</div>
-                <div className="action">◉ &nbsp; Open Messages</div>
+                <div className="action" onClick={() => navigate('/radar')}>♙ &nbsp; Find Friends</div>
+                <div className="action" onClick={() => navigate('/messages')}>♧ &nbsp; Friend Requests</div>
+                <div className="action" onClick={() => navigate('/messages')}>◉ &nbsp; Open Messages</div>
             </div>
 
             <nav className="bottom-nav">
                 <span>Home</span>
                 <span onClick={() => navigate('/radar')}>Find Friends</span>
-                <span>Messages</span>
+                <span onClick={() => navigate('/messages')}>Messages</span>
                 <span onClick={() => navigate('/profile', {
     state: {
         username,

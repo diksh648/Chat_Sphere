@@ -11,6 +11,7 @@ import Reset from './reset.jsx';
 import Dashboard from './dashboard.jsx';
 import Profile from './profile.jsx';
 import Radar from './radar.jsx';
+import Messages from './messages.jsx';
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <StrictMode>
@@ -22,6 +23,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/radar" element={<Radar />} />
+        <Route path="/messages" element={<Messages />} />
         
       </Routes>
     </StrictMode>
