@@ -19,9 +19,16 @@ dotenv.config();
 const otpStore = new Map();
 const port = process.env.PORT || 3000;
 dotenv.config({ path: path.resolve(__dirname, '.env')})
-mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log('Connected to MongoDB'))
-.catch((err) => console.error('Error connecting to MongoDB:', err));
+// Connect to MongoDB and try again if the first try fails.
+function connectDB() {
+    mongoose.connect(process.env.MONGO_URI)
+        .then(() => console.log('Connected to MongoDB'))
+        .catch((err) => {
+            console.error('Error connecting to MongoDB:', err.message);
+            setTimeout(connectDB, 5000);
+        });
+}
+connectDB();
 
 
 const transporter = nodemailer.createTransport({
