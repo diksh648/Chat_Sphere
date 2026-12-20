@@ -74,6 +74,7 @@ if (password.length !== 12) {
   return(
   <>
   <div className="container">
+  <a href="/" className="back-home">← ChatSphere</a>
   <h1>Create account</h1>
   <form onSubmit={handleSubmit}>
     <div className="form-group">
