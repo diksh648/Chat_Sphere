@@ -15,7 +15,7 @@ const path = require('path');
 app.use(cors());
 
 dotenv.config();
-const otpStore = new Map();
+const Otp = require('./otp');
 const port = process.env.PORT || 3000;
 dotenv.config({ path: path.resolve(__dirname, '.env')})
 // Connect to MongoDB and try again if the first try fails.
@@ -60,13 +60,7 @@ app.post('/send-otp', async (req, res) => {
             message: 'Email already registered'
         });
     }
-        const otp =crypto. randomInt(100000, 1000000).toString();
-         otpStore.set(email, {
-            otp: otp,
-            expiresAt: Date.now() + 5 * 60 * 1000,
-            attempts: 0
-        });
-
+        const otp = crypto.randomInt(100000, 1000000).toString();
 
         await sendMail({
             to: email,
@@ -74,6 +68,14 @@ app.post('/send-otp', async (req, res) => {
             text: `Your OTP is: ${otp}`
         });
         console.log("OTP email sent:", email);
+
+        // Keep the code in the database so a restart or a second instance
+        // does not lose it.
+        await Otp.findOneAndUpdate(
+            { email: email },
+            { otp: otp, expiresAt: new Date(Date.now() + 5 * 60 * 1000), attempts: 0 },
+            { upsert: true }
+        );
 
         res.json({
             message: 'Email sent successfully!'
@@ -111,31 +113,33 @@ await user.save(); // Hash the password using bcrypt
 });
 
 
-app.post('/verify-otp', (req, res) => {
-    const { email, otp } = req.body;
-    const storedOtpData = otpStore.get(email);
-   
-   
+app.post('/verify-otp', async (req, res) => {
+    try {
+        const email = req.body.email?.trim().toLowerCase();
+        const otp = String(req.body.otp || '').trim();
 
-    if (!storedOtpData) {
-        return res.status(400).json({ message: 'No OTP found for this email' });
-    }
- const storedOtp =  storedOtpData.otp;
-  const currentTime = Date.now();
+        const stored = email ? await Otp.findOne({ email: email }) : null;
 
-     if (currentTime > storedOtpData.expiresAt) {
-        otpStore.delete(email);
-        return res.status(400).json({ message: 'OTP has expired' });
-    }
-    if(storedOtp===otp&&currentTime<=storedOtpData.expiresAt){
-        otpStore.delete(email);
-        return res.json({ message: 'OTP verified successfully' });
-    }
-    else{
-        res.json({ message: 'Invalid OTP or OTP has expired' });
-    }
-   
+        if (!stored) {
+            return res.status(400).json({ message: 'No OTP found for this email. Tap Verify to get a new code.' });
+        }
 
+        if (Date.now() > stored.expiresAt.getTime()) {
+            await Otp.deleteOne({ _id: stored._id });
+            return res.status(400).json({ message: 'OTP has expired. Tap Verify to get a new code.' });
+        }
+
+        if (stored.otp !== otp) {
+            return res.status(400).json({ message: 'Wrong OTP. Check the code and try again.' });
+        }
+
+        await Otp.deleteOne({ _id: stored._id });
+        res.json({ message: 'OTP verified successfully' });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: 'Could not check the OTP' });
+    }
 });
 
 
