@@ -1,12 +1,37 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation,useNavigate } from 'react-router-dom';
 import './profile.css';
+import API from './api';
 
 function Profile() {
     const location = useLocation();
     const navigate = useNavigate();
-    const { username, email } = location.state || {};
+
+    // Start with the state from login, then load the name and email
+    // from the server, so a page reload still shows them.
+    const [username, setUsername] = useState(location.state?.username || '');
+    const [email, setEmail] = useState(location.state?.email || '');
+
+    useEffect(() => {
+        const userId = localStorage.getItem('userId');
+
+        if (!userId) {
+            return;
+        }
+
+        const loadUser = async () => {
+            const response = await fetch(`${API}/user/${userId}`);
+            const data = await response.json();
+
+            if (response.ok) {
+                setUsername(data.username);
+                setEmail(data.email);
+            }
+        };
+
+        loadUser();
+    }, []);
 
     const [photo, setPhoto] = useState(
     localStorage.getItem('profilePhoto') || null

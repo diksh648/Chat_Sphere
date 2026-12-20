@@ -91,6 +91,22 @@ app.post('/send-otp', async (req, res) => {
 });
 
 
+// Name and email of one user, for the dashboard and the profile page.
+app.get('/user/:id', async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id);
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        res.json({ username: user.username, email: user.email });
+    } catch (error) {
+        res.status(500).json({ message: 'Could not load the user' });
+    }
+});
+
+
 app.post('/posts', async (req, res) => {
   const { username, email, password } = req.body;
    const existingUser = await User.findOne({ email });

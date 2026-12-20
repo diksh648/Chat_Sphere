@@ -7,9 +7,12 @@ import API from './api';
 function Dashboard() {
 
     const location = useLocation();
-    const username = location.state?.username;
     const email = location.state?.email;
     const navigate = useNavigate();
+
+    // Start with the name from login, then load it from the server, so a
+    // reload or the bottom menu still shows the name.
+    const [username, setUsername] = useState(location.state?.username || '');
 
     // Load the friend list, so the count is real and not a fixed zero.
     const [friendsCount, setFriendsCount] = useState(0);
@@ -30,6 +33,16 @@ function Dashboard() {
             }
         };
 
+        const loadUser = async () => {
+            const response = await fetch(`${API}/user/${userId}`);
+            const data = await response.json();
+
+            if (response.ok) {
+                setUsername(data.username);
+            }
+        };
+
+        loadUser();
         loadCount();
 
         // Look again when the tab gets focus, for a friend accepted elsewhere.
