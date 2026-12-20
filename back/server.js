@@ -4,7 +4,9 @@ const dotenv = require('dotenv');
 const nodemailer = require('nodemailer');
 const crypto = require("node:crypto");
 const mongoose = require('mongoose');
+const http = require('http');
 const User = require("./user");
+const { setupSocket } = require('./socket');
 
 const cors = require('cors');
 const bcrypt = require('bcrypt'); // Import bcrypt for password hashing
@@ -15,7 +17,7 @@ app.use(cors());
 
 dotenv.config();
 const otpStore = new Map();
-const port = 3000;
+const port = process.env.PORT || 3000;
 dotenv.config({ path: path.resolve(__dirname, '.env')})
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('Connected to MongoDB'))
@@ -33,9 +35,11 @@ const transporter = nodemailer.createTransport({
 const forgetRoute = require('./forget');
 const loginRoute = require('./login');
 const radarroute=require('./radar');
+const chatRoute = require('./chat');
 app.use(express.json());
 
 app.use('/',radarroute);
+app.use('/', chatRoute);
 app.use('/', loginRoute);
 app.use('/', forgetRoute);
 /////
@@ -98,7 +102,10 @@ app.post('/posts', async (req, res) => {
   const user = new User({
     username,
     email,
-    password: hashedPassword
+    password: hashedPassword,
+    uuid: crypto.randomUUID(),
+    radarOn: false,
+    lastSeen: Date.now()
 });
 
 await user.save(); // Hash the password using bcrypt
@@ -140,6 +147,9 @@ app.post('/verify-otp', (req, res) => {
 //logiinn
 
 
-app.listen(port,'0.0.0.0', () => {
+const server = http.createServer(app);
+setupSocket(server);
+
+server.listen(port,'0.0.0.0', () => {
   console.log(`Server is running on port ${port}`);
 });

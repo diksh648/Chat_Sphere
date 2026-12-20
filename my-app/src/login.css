@@ -1,20 +1,49 @@
 .form-title {
   text-align: center;
-  color: white;
-  margin-bottom: 20px;
-  font-size: 24px;
+  color: #f1f5f9;
+  margin: 55px auto 22px;
+  font-size: 26px;
+  letter-spacing: -0.4px;
 }
+
 .login-form {
   display: grid;
-grid-template-columns: 90px 200px;
-align-items: center;
-justify-content: center;
-  gap: 12px;
-  background-color: rgba(255, 255, 255, 0.1);
-  padding: 20px;
-  border-radius: 10px;
-  
- 
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 14px;
+  width: min(420px, 92vw);
+  margin: 0 auto;
+  padding: 26px 22px;
+  background: linear-gradient(160deg, rgba(26, 40, 66, 0.92), rgba(16, 24, 40, 0.94));
+  border: 1px solid #2b3b57;
+  border-radius: 18px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(97, 217, 196, 0.07);
+  backdrop-filter: blur(8px);
+}
+
+.login-form label {
+  color: #9fb0c7;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.login-form input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #2b3b57;
+  border-radius: 9px;
+  background: #0c1524;
+  color: #e9eef7;
+  font-size: 14px;
+}
+
+.login-form input:focus {
+  border-color: #2f7a73;
+  background: #0e1a2b;
 }
 
 .login-form a {
@@ -23,11 +52,39 @@ justify-content: center;
   margin-top: 10px;
 }
 
- .forgot-password {
+.forgot-password {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: normal;
 }
+
+.forgot-password a {
+  color: #61d9c4;
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
 .login-button {
   grid-column: 1 / 3;
   justify-self: center;
+  min-width: 180px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e8b82, #14605c);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 8px 20px rgba(23, 109, 104, 0.3);
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }

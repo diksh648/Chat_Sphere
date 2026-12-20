@@ -11,15 +11,14 @@ html, body, #root {
 }
 
 body {
-    background-color: #10111b;
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     color: white;
 }
 
 /* Full page dashboard */
 
 .dashboard {
-    background-color: #171823;
+    background-color: transparent;
     width: 100%;
     min-height: 100vh;
     margin: 0;
@@ -39,6 +38,8 @@ body {
 .header h2 {
     margin: 0;
     font-size: 22px;
+    color: #61d9c4;
+    letter-spacing: 0.3px;
 }
 
 .header-icons {
@@ -50,10 +51,12 @@ body {
 /* Welcome box */
 
 .name {
-    background-color: #252938;
-    padding: 20px;
-    border-radius: 10px;
+    background: linear-gradient(150deg, rgba(30, 45, 72, 0.92), rgba(18, 27, 44, 0.92));
+    border: 1px solid #2b3b57;
+    padding: 22px;
+    border-radius: 16px;
     margin-bottom: 18px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
 }
 
 .name h3 {
@@ -84,11 +87,20 @@ body {
 
 .friends,
 .conversations {
-    background-color: #252938;
+    background: linear-gradient(150deg, rgba(30, 45, 72, 0.92), rgba(18, 27, 44, 0.92));
+    border: 1px solid #2b3b57;
     flex: 1;
     min-width: 0;
     padding: 18px;
-    border-radius: 10px;
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.friends:hover,
+.conversations:hover {
+    transform: translateY(-2px);
+    border-color: #2f7a73;
 }
 
 .stat-icon {
@@ -116,9 +128,11 @@ body {
 /* Quick actions */
 
 .quick {
-    background-color: #252938;
-    padding: 16px;
-    border-radius: 10px;
+    background: linear-gradient(150deg, rgba(30, 45, 72, 0.92), rgba(18, 27, 44, 0.92));
+    border: 1px solid #2b3b57;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
 }
 
 .quick h3 {
@@ -127,10 +141,18 @@ body {
 }
 
 .action {
-    padding: 20px 0;
-    border-bottom: 1px solid #414654;
+    padding: 18px 8px;
+    border-bottom: 1px solid #2b3b57;
     font-size: 14px;
     color: #e5e7eb;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.action:hover {
+    background: rgba(97, 217, 196, 0.07);
+    color: #61d9c4;
 }
 
 .action:last-child {
@@ -143,7 +165,9 @@ body {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background-color: #202536;
+    background-color: rgba(17, 27, 43, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #26334a;
     padding: 14px 5px;
     position: fixed;
     bottom: 0;
@@ -156,6 +180,14 @@ body {
     font-size: 13px;
     color: #d5d9e5;
     cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.bottom-nav span:hover {
+    color: #61d9c4;
+    background: rgba(97, 217, 196, 0.07);
 }
 
 /* Mobile responsive */
