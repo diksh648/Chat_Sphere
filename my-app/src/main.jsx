@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import './index.css';
 import App from './App.jsx';
+import Landing from './landing.jsx';
 import Login from './login.jsx';
 import Forgot from './forgot.jsx';
 import Reset from './reset.jsx';
@@ -16,7 +17,8 @@ createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <StrictMode>
       <Routes>
-        <Route path="/" element={<App />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/register" element={<App />} />
         <Route path="/login" element={<Login />} />
         <Route path="/forgot" element={<Forgot />} />
         <Route path="/reset-password" element={<Reset />} />

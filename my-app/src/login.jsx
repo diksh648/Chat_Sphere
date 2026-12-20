@@ -50,6 +50,9 @@ function Login() {
       <h4 className="forgot-password">
         <a href="/forgot">Forget Password?</a>
       </h4>
+      <h4 className="forgot-password">
+        New here? <a href="/register">Create an account</a>
+      </h4>
     </div>
   );
 }
