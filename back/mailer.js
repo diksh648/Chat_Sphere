@@ -51,6 +51,9 @@ async function sendWithBrevo({ to, subject, text }) {
         const body = await response.text();
         throw new Error(`Brevo error ${response.status}: ${body}`);
     }
+
+    const data = await response.json().catch(() => ({}));
+    console.log('Brevo message id:', data.messageId || 'unknown');
 }
 
 async function sendWithResend({ to, subject, text }) {
