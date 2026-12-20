@@ -1,0 +1,33 @@
+.form-title {
+  text-align: center;
+  color: white;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+.login-form {
+  display: grid;
+grid-template-columns: 90px 200px;
+align-items: center;
+justify-content: center;
+  gap: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  
+ 
+}
+
+.login-form a {
+  grid-column: 1 / 3;
+  text-align: center;
+  margin-top: 10px;
+}
+
+ .forgot-password {
+  text-align: center;
+  margin-top: 15px;
+}
+.login-button {
+  grid-column: 1 / 3;
+  justify-self: center;
+}

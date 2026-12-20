@@ -1,0 +1,29 @@
+
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import './index.css';
+import App from './App.jsx';
+import Login from './login.jsx';
+import Forgot from './forgot.jsx';
+import Reset from './reset.jsx';
+import Dashboard from './dashboard.jsx';
+import Profile from './profile.jsx';
+import Radar from './radar.jsx';
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <StrictMode>
+      <Routes>
+        <Route path="/" element={<App />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/forgot" element={<Forgot />} />
+        <Route path="/reset-password" element={<Reset />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/radar" element={<Radar />} />
+        
+      </Routes>
+    </StrictMode>
+  </BrowserRouter>
+);

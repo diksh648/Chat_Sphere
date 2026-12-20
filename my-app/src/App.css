@@ -1,0 +1,115 @@
+
+/* Center registration form */
+.container {
+  width: 430px;
+  margin: 50px auto;
+  padding: 30px;
+  background: rgb(74, 30, 145);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Form spacing */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Username and Email alignment */
+.form-group {
+  display: grid;
+  grid-template-columns: 85px 220px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Labels */
+form label {
+  color: #30205f;
+  font-weight: bold;
+}
+
+/* Input boxes */
+form input {
+  width: 220px;
+  height: 36px;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Buttons */
+form button {
+  width: auto;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.verify-btn {
+  background: #4776e6;
+}
+
+.continue-btn {
+  background: #11998e;
+}
+
+.submit-btn {
+  background: #7048e8;
+}
+
+/* Existing standalone OTP and password inputs */
+form > input {
+  width: 220px;
+}
+
+/* Background */
+body {
+  background: linear-gradient(135deg, #141e30, #3a1c71);
+  min-height: 100vh;
+}
+
+/* All buttons */
+form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Verify button */
+form > button:nth-of-type(1) {
+  background: #4776e6;
+}
+
+/* Continue button */
+form > button:nth-of-type(2) {
+  background: #11998e;
+}
+
+/* Submit button */
+form > button:nth-of-type(3) {
+  background: #7048e8;
+}
+
+form button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+/* OTP input styling - only styled when React renders it */
+form input[placeholder="Enter OTP"] {
+  width: 220px;
+  padding: 10px;
+  border: 1px solid #7048e8;
+  border-radius: 7px;
+  background: #f5f2ff;
+}

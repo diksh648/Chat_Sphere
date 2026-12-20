@@ -1,0 +1,405 @@
+
+/* ===== MAIN PAGE ===== */
+
+.radar-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #0b1020;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.radar-page * {
+  box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+
+.radar-header {
+  width: 100%;
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101a2b;
+  border-bottom: 1px solid #26334a;
+}
+
+.radar-header h2 {
+  color: #61d9c4;
+  font-size: 23px;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.ble-tag {
+  color: #61d9c4;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.radar-content {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 15px 115px;
+  text-align: center;
+}
+
+.radar-content h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+  color: #f1f5f9;
+}
+
+.radar-content > p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 0;
+}
+
+.radar-content > h3 {
+  color: #e2e8f0;
+  margin: 12px 0 5px;
+  font-size: 19px;
+}
+
+.radar-status {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+/* ===== RADAR CIRCLE ===== */
+
+.radar-circle {
+  width: 290px;
+  height: 290px;
+  margin: 35px 0 22px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #163b43 0%,
+    #102b36 55%,
+    #0d202d 100%
+  );
+  border: 1px solid #287b78;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 25px rgba(45, 200, 175, 0.08);
+  flex-shrink: 0;
+}
+
+/* Radar rings */
+
+.radar-ring {
+  position: absolute;
+  border: 1px solid rgba(69, 190, 170, 0.55);
+  border-radius: 50%;
+}
+
+.ring-one {
+  width: 75%;
+  height: 75%;
+}
+
+.ring-two {
+  width: 52%;
+  height: 52%;
+}
+
+.ring-three {
+  width: 27%;
+  height: 27%;
+}
+
+/* Radar cross lines */
+
+.radar-cross {
+  position: absolute;
+  background: rgba(69, 190, 170, 0.35);
+}
+
+.horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.vertical {
+  height: 100%;
+  width: 1px;
+}
+
+/* Radar center */
+
+.radar-center {
+  width: 55px;
+  height: 55px;
+  background: #176d68;
+  border: 2px solid #61d9c4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  font-size: 30px;
+  color: #b8fff1;
+  box-shadow: 0 0 20px rgba(97, 217, 196, 0.35);
+}
+
+/* ===== RADAR ANIMATION ===== */
+
+.radar-sweep {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 0;
+  left: 50%;
+  transform-origin: bottom left;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(69, 225, 190, 0.35) 75deg,
+    transparent 90deg
+  );
+
+  display: none;
+  z-index: 2;
+}
+
+.radar-circle.active .radar-sweep {
+  display: block;
+  animation: radarRotate 3s linear infinite;
+}
+
+.radar-circle.active {
+  box-shadow:
+    0 0 25px rgba(45, 200, 175, 0.2),
+    0 0 55px rgba(45, 200, 175, 0.08);
+}
+
+@keyframes radarRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== START / STOP BUTTON ===== */
+
+.radar-button {
+  margin: 22px 0 12px;
+  padding: 15px 55px;
+  min-width: 200px;
+  border: none;
+  border-radius: 12px;
+  background: #176d68;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.radar-button:hover {
+  background: #208d83;
+  box-shadow: 0 0 18px rgba(97, 217, 196, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ===== BLUETOOTH TEST BUTTON ===== */
+
+.bluetooth-test-button {
+  margin: 5px 0 15px;
+  padding: 13px 35px;
+  min-width: 200px;
+  border: 1px solid #287b78;
+  border-radius: 10px;
+  background: transparent;
+  color: #61d9c4;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  transition: 0.3s;
+}
+
+.bluetooth-test-button:hover {
+  background: #172f3c;
+  border-color: #61d9c4;
+}
+
+/* ===== DETECTED DEVICE ===== */
+
+.detected-device {
+  width: min(400px, 90%);
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid #287b78;
+  border-radius: 12px;
+  background: #172438;
+  text-align: center;
+}
+
+.detected-device span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.detected-device h3 {
+  color: #61d9c4;
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+/* ===== RADAR INFORMATION ===== */
+
+.radar-info {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 25px;
+  background: #172438;
+  border: 1px solid #26334a;
+  border-radius: 15px;
+  padding: 20px 25px;
+  width: min(600px, 95%);
+  margin-top: 18px;
+}
+
+.radar-info div {
+  flex: 1;
+}
+
+.radar-info span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.radar-info h3 {
+  color: #61d9c4;
+  font-size: 17px;
+  margin: 8px 0 0;
+}
+
+/* ===== NOTE ===== */
+
+.radar-note {
+  max-width: 450px;
+  color: #718096;
+  font-size: 12px;
+  margin-top: 22px !important;
+  line-height: 1.6;
+}
+
+/* ===== BOTTOM NAVIGATION ===== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: #111b2b;
+  border-top: 1px solid #26334a;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  padding: 5px 10px;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  height: 100%;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.bottom-nav a span {
+  font-size: 23px;
+}
+
+.bottom-nav a:hover {
+  color: #61d9c4;
+}
+
+.bottom-nav a.active {
+  color: #61d9c4;
+  font-weight: bold;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 600px) {
+  .radar-header {
+    height: 65px;
+    padding: 0 18px;
+  }
+
+  .radar-header h2 {
+    font-size: 20px;
+  }
+
+  .radar-content {
+    padding-top: 28px;
+    padding-bottom: 105px;
+  }
+
+  .radar-content h1 {
+    font-size: 27px;
+  }
+
+  .radar-circle {
+    width: 260px;
+    height: 260px;
+    margin: 30px 0 20px;
+  }
+
+  .radar-info {
+    gap: 8px;
+    padding: 16px 8px;
+  }
+
+  .radar-info span {
+    font-size: 10px;
+  }
+
+  .radar-info h3 {
+    font-size: 14px;
+  }
+
+  .bottom-nav {
+    height: 68px;
+  }
+
+  .bottom-nav a {
+    font-size: 11px;
+  }
+
+  .bottom-nav a span {
+    font-size: 21px;
+  }
+}

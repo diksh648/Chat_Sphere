@@ -1,0 +1,180 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background-color: #10111b;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Full page dashboard */
+
+.dashboard {
+    background-color: #171823;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 25px 90px;
+    border-radius: 0;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+}
+
+/* Welcome box */
+
+.name {
+    background-color: #252938;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.name h3 {
+    color: #b5bdce;
+    font-size: 13px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.name h1 {
+    font-size: 22px;
+    margin: 0 0 22px;
+}
+
+.name p {
+    color: #cbd0dd;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Friends and conversations */
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.friends,
+.conversations {
+    background-color: #252938;
+    flex: 1;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.stat-icon {
+    color: #a78bfa;
+    font-size: 20px;
+}
+
+.conversations .stat-icon {
+    color: #34d399;
+}
+
+.friends h2,
+.conversations h2 {
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.friends p,
+.conversations p {
+    color: #cbd0dd;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Quick actions */
+
+.quick {
+    background-color: #252938;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.quick h3 {
+    font-size: 17px;
+    margin: 5px 0;
+}
+
+.action {
+    padding: 20px 0;
+    border-bottom: 1px solid #414654;
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+.action:last-child {
+    border-bottom: none;
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #202536;
+    padding: 14px 5px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.bottom-nav span {
+    font-size: 13px;
+    color: #d5d9e5;
+    cursor: pointer;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+    .dashboard {
+        padding: 15px 12px 85px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .friends,
+    .conversations {
+        padding: 14px;
+    }
+
+    .bottom-nav span {
+        font-size: 11px;
+    }
+}
