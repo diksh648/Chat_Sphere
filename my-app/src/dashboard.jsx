@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { useLocation, } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import './dashboard.css';
+import API from './api';
 
 function Dashboard() {
 
@@ -8,6 +10,33 @@ function Dashboard() {
     const username = location.state?.username;
     const email = location.state?.email;
     const navigate = useNavigate();
+
+    // Load the friend list, so the count is real and not a fixed zero.
+    const [friendsCount, setFriendsCount] = useState(0);
+
+    useEffect(() => {
+        const userId = localStorage.getItem('userId');
+
+        if (!userId) {
+            return;
+        }
+
+        const loadCount = async () => {
+            const response = await fetch(`${API}/friends/${userId}`);
+            const data = await response.json();
+
+            if (response.ok) {
+                setFriendsCount(data.length);
+            }
+        };
+
+        loadCount();
+
+        // Look again when the tab gets focus, for a friend accepted elsewhere.
+        window.addEventListener('focus', loadCount);
+
+        return () => window.removeEventListener('focus', loadCount);
+    }, []);
 
   
     return (
@@ -31,7 +60,7 @@ function Dashboard() {
 
                 <div className="friends">
                     <span className="stat-icon">♧</span>
-                    <h2>0</h2>
+                    <h2>{friendsCount}</h2>
                     <p>Friends</p>
                 </div>
 
