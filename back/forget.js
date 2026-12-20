@@ -4,14 +4,7 @@ const router = express.Router();
 const User = require('./user');
 const bcrypt = require('bcrypt');
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-    }
-});
+const { sendMail } = require('./mailer');
 router.post("/forget", async (req, res) => {
    
     try{
@@ -25,8 +18,7 @@ router.post("/forget", async (req, res) => {
     user.resetTokenExpires=Date.now() + 3600000;
     await user.save();
     const resetLink = `http://localhost:5173/reset-password?token=${resetToken}`;
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+    await sendMail({
         to: email,
         subject: 'Password Reset',
         text: `You requested a password reset. Click the link to reset your password: ${resetLink}`

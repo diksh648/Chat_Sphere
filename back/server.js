@@ -1,7 +1,6 @@
 
 const express = require('express');
 const dotenv = require('dotenv');
-const nodemailer = require('nodemailer');
 const crypto = require("node:crypto");
 const mongoose = require('mongoose');
 const http = require('http');
@@ -31,13 +30,7 @@ function connectDB() {
 connectDB();
 
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-    }
-});
+const { sendMail } = require('./mailer');
 ///FOR LOGIN& FORGET
 const forgetRoute = require('./forget');
 const loginRoute = require('./login');
@@ -75,15 +68,12 @@ app.post('/send-otp', async (req, res) => {
         });
 
 
-        const info=await transporter.sendMail({
-            from: process.env.EMAIL_USER,
+        await sendMail({
             to: email,
-            subject: 'Testing Nodemailer',
+            subject: 'ChatSphere OTP',
             text: `Your OTP is: ${otp}`
         });
-           console.log("Email accepted:", info.accepted);
-        console.log("Email rejected:", info.rejected);
-        console.log("Message ID:", info.messageId);
+        console.log("OTP email sent:", email);
 
         res.json({
             message: 'Email sent successfully!'
